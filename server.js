@@ -1,15 +1,15 @@
 import nodemailer from 'nodemailer';
-// ttel bwbn yxxg gefa  
 import http from 'http'
 import URL from 'url'
-import { error } from 'console';
+import dotenv from 'dotenv';
 const PORT = 3000;
+dotenv.config();
 
 const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
-        user: "bhutaniraunak@gmail.com",
-        pass: 'ttelbwbnyxxggefa ', // The 16-character App Password
+        user: process.env.SENDER_EMAIL,
+        pass: process.env.SENDER_PASSWORD 
     },
 });
 
